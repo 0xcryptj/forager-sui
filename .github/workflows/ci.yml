@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  move:
+    name: build + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install suiup
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/MystenLabs/suiup/main/install.sh | sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Install sui (testnet)
+        run: |
+          suiup install sui@testnet
+          suiup default set sui@testnet
+          echo "$HOME/.local/share/suiup/binaries" >> $GITHUB_PATH
+
+      - name: sui --version
+        run: sui --version
+
+      - name: Build
+        run: sui move build
+
+      - name: Test
+        run: sui move test

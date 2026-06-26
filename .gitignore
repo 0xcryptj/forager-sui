@@ -1,0 +1,13 @@
+build/
+traces/
+.trace
+.coverage*
+Pub.*.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
